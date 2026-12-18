@@ -32,7 +32,7 @@ MODEL = "llama-3.3-70b-versatile"
 SCHEMA_DESCRIPTION = """
 Table: stocks_with_features
 Columns:
-- Date (date): trading date. Data spans 2022-01-01 to 2026-07-27, one row per ticker per trading day.
+- Date (text, 'YYYY-MM-DD'): trading date. Data spans 2022-01-01 to 2026-07-27, one row per ticker per trading day.
 - ticker (text): stock symbol, e.g. 'RELIANCE.NS', 'TCS.NS', 'HDFCBANK.NS', 'SUNPHARMA.NS', 'MARUTI.NS', 'ITC.NS'
 - sector (text): one of 'Energy', 'IT', 'Banking', 'Pharma', 'Auto', 'FMCG'
 - Open, High, Low, Close (float): daily price in INR
@@ -51,6 +51,9 @@ IMPORTANT RULES:
   you MUST include a GROUP BY clause. Example:
   SELECT ticker, COUNT(*) as cnt FROM stocks_with_features WHERE is_outlier = 1
   GROUP BY ticker ORDER BY cnt DESC LIMIT 1
+- daily_return, ma_7, ma_30, volatility_30d and rsi_14 are NULL on each ticker's first rows.
+  SQLite sorts NULL first in ascending order, so when you ORDER BY one of these columns,
+  add `<column> IS NOT NULL` to the WHERE clause.
 - Always alias computed/CASE columns with a clear name using AS, e.g. `AS status`, `AS avg_price`.
 - When a query is meant to identify a single "top" item (most/highest/least), always SELECT
   both the identifying column AND the relevant metric (e.g. SELECT ticker, COUNT(*) as outlier_count),

@@ -60,5 +60,7 @@ if __name__ == "__main__":
     print("\nRELIANCE.NS sample (last 10 rows):\n", sample.tail(10))
 
     # Save back to SQLite with features included
+    # Store dates as plain 'YYYY-MM-DD' so generated SQL like Date = '2025-03-28' matches.
+    df["Date"] = df["Date"].dt.strftime("%Y-%m-%d")
     df.to_sql("stocks_with_features", engine, if_exists="replace", index=False)
     print(f"\nSaved {len(df)} rows to table 'stocks_with_features'")

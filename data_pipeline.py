@@ -65,6 +65,8 @@ def clean_data(df):
 
 def load_to_sqlite(df, db_path="financial_data.db", table_name="stocks"):
     engine = create_engine(f"sqlite:///{db_path}")
+    # Store dates as plain 'YYYY-MM-DD' so generated SQL like Date = '2025-03-28' matches.
+    df = df.assign(Date=pd.to_datetime(df["Date"]).dt.strftime("%Y-%m-%d"))
     df.to_sql(table_name, engine, if_exists="replace", index=False)
     return engine
 
