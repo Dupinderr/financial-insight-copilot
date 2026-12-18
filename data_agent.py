@@ -27,7 +27,8 @@ client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 DB_PATH = Path(__file__).resolve().parent / "financial_data.db"
 engine = create_engine(f"sqlite:///{DB_PATH}")
 
-MODEL = "llama-3.3-70b-versatile"
+# llama-3.3-70b-versatile was retired by Groq.
+MODEL = "openai/gpt-oss-120b"
 
 SCHEMA_DESCRIPTION = """
 Table: stocks_with_features
@@ -92,7 +93,7 @@ SQL:"""
     response = client.chat.completions.create(
         model=MODEL,
         messages=[{"role": "user", "content": prompt}],
-        max_tokens=250,
+        max_tokens=1000,
     )
     return _clean_sql(response.choices[0].message.content.strip())
 
@@ -132,7 +133,7 @@ Give a short, clear, one-to-two sentence natural language answer based ONLY on t
     response = client.chat.completions.create(
         model=MODEL,
         messages=[{"role": "user", "content": prompt}],
-        max_tokens=150,
+        max_tokens=1000,
     )
     return response.choices[0].message.content.strip()
 

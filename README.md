@@ -4,7 +4,7 @@ Ask questions about NSE stock data in plain English. In v2 you get a short
 research note where every number has been checked against its source before
 it's shown to you.
 
-Built as a final-year project. Stack: Groq (`llama-3.3-70b-versatile`),
+Built as a final-year project. Stack: Groq (`openai/gpt-oss-120b`),
 LangGraph, ChromaDB, FastAPI, Streamlit, SQLite.
 
 ---
