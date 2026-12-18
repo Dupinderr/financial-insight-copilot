@@ -48,7 +48,7 @@ def plan(question: str) -> dict:
         corpus_tickers=", ".join(sorted(CORPUS_TICKERS.keys())),
     )
 
-    raw = llm_call(prompt, name="planner", max_tokens=400)
+    raw = llm_call(prompt, name="planner", max_tokens=1500)
     parsed = extract_json(raw, default=None)
 
     if not isinstance(parsed, dict):

@@ -50,4 +50,4 @@ def synthesize(question: str, sql_evidence: str | None, doc_evidence: str | None
         sql_evidence=sql_evidence or NO_EVIDENCE_NOTE,
         doc_evidence=doc_evidence or NO_DOCS_NOTE,
     )
-    return llm_call(prompt, name="synthesizer", max_tokens=800)
+    return llm_call(prompt, name="synthesizer", max_tokens=2500)

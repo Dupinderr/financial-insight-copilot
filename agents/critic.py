@@ -366,7 +366,7 @@ def criticize(
     raw = llm_call(
         CRITIC_PROMPT.format(evidence=evidence, draft=draft, hint_block=hint_block),
         name="critic",
-        max_tokens=1200,
+        max_tokens=4000,
     )
     parsed = extract_json(raw, default=None)
 

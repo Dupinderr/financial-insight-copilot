@@ -48,10 +48,20 @@ def extract_json(text: str, default=None):
     return default
 
 
+# Models often write a minus sign as a Unicode dash ("\u20110.19", "\u22120.19").
+# Left alone, the sign is dropped and -0.19 is read as 0.19, which then fails
+# to match the negative value in the evidence.
+_MINUS_LIKE = str.maketrans({c: "-" for c in "\u2010\u2011\u2012\u2013\u2212\ufe63\uff0d"})
+
+
+def normalize_minus(text: str) -> str:
+    return text.translate(_MINUS_LIKE)
+
+
 def extract_numbers(text: str) -> list[float]:
     """Every number appearing in a block of text, as floats."""
     values = []
-    for match in _NUMBER.finditer(text or ""):
+    for match in _NUMBER.finditer(normalize_minus(text or "")):
         try:
             values.append(float(match.group().replace(",", "")))
         except ValueError:
@@ -64,7 +74,7 @@ def to_float(value) -> float | None:
         return float(value)
     if not isinstance(value, str):
         return None
-    cleaned = re.sub(r"[^\d.\-+]", "", value.replace(",", ""))
+    cleaned = re.sub(r"[^\d.\-+]", "", normalize_minus(value).replace(",", ""))
     try:
         return float(cleaned)
     except ValueError:
