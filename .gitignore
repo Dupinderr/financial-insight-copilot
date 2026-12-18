@@ -27,7 +27,6 @@ raw_stock_data.csv
 cleaned_stock_data.csv
 
 # --- editor / tooling state --------------------------------------------------
-.claude/
 .vscode/
 .idea/
 
