@@ -38,7 +38,7 @@ Columns:
 - sector (text): one of 'Energy', 'IT', 'Banking', 'Pharma', 'Auto', 'FMCG'
 - Open, High, Low, Close (float): daily price in INR
 - Volume (integer): shares traded
-- daily_return (float): day-over-day % change in Close
+- daily_return (float): day-over-day change in Close as a fraction (0.01 = 1%)
 - is_outlier (boolean): flagged unusual daily_return
 - ma_7, ma_30 (float): 7-day and 30-day moving average of Close
 - volatility_30d (float): 30-day rolling std of daily_return
@@ -59,6 +59,11 @@ IMPORTANT RULES:
 - When a query is meant to identify a single "top" item (most/highest/least), always SELECT
   both the identifying column AND the relevant metric (e.g. SELECT ticker, COUNT(*) as outlier_count),
   not just the identifying column alone.
+- A stock's return over a period (e.g. "how did X perform in 2025", "total return") is
+  (last Close in the period - first Close in the period) / first Close in the period.
+  Get those two closes with ORDER BY Date ASC LIMIT 1 and ORDER BY Date DESC LIMIT 1 subqueries.
+  Never use (MAX(Close) - MIN(Close)) / MIN(Close): that is the high-low price range, not a return,
+  and it is always positive even when the stock fell.
 """
 
 
